@@ -1,0 +1,16 @@
+CHANGELOG
+=========
+
+[2026-08-08] Created changelog.txt to track all future changes with timestamps and summaries.
+
+[2026-08-08] Hero section restyled: changed image shape from circle (border-radius: 50%) to rounded square (border-radius: 20px), centered the entire hero layout (image, name, tagline, buttons) vertically in a stacked column layout. Image now appears above the text content. Responsive styles updated accordingly.
+
+[2026-08-08] Added pure CSS/SVG hero background design: multi-layer radial gradients for soft color blobs, subtle dot grid pattern, and inline SVG geometric shapes (hexagon, triangle, diamond, dashed circles, squares, cross, wavy path) with gentle floating/rotation animations. Modern, minimal, tech-inspired aesthetic with no image files needed.
+
+[2026-08-08] Increased vibrancy of hero background: boosted gradient opacity (~2-3x), enlarged radial blobs and rings, increased SVG shape stroke-width and opacity (from ~0.1-0.15 to ~0.25-0.35), added light fills to shapes, enlarged SVG elements, added two extra decorative shapes, and made the dot grid more visible. Background base tint changed from near-white to light blue/orange tones.
+
+[2026-08-08] Further increased hero background visibility: gradient blobs pushed to 0.25-0.30 opacity with larger radii (160-180px), rings at 0.16-0.20, dot grid at 0.22 opacity with 2.5px dots, SVG shapes at 0.4-0.55 stroke opacity with 2.5-3px stroke-width, shapes significantly enlarged, added extra cross and diamond elements for more density. Base gradient now clearly tinted (light blue to peach).
+
+[2026-08-08] Mixed solid-colored shapes into the hero background alongside the existing outlined/stroked shapes. Added solid circles, squares, triangles, hexagons, and diamonds in blue, orange, and purple at 0.4-0.45 fill opacity. Solid shapes are placed near their outlined counterparts to create visual depth and contrast. Total of ~15 new solid elements added throughout the hero.
+
+[2026-08-08] Converted entire website to black and white only. Removed all blue, orange, and purple colors. Replaced gradient with dark gray linear gradient, all SVG shapes now use black with varying opacity, navbar logo is plain black text (no gradient clip), buttons use dark gradient, section underlines are solid black, social icons are black, form focus is black, back-to-top button is solid dark. All decorative elements (blobs, dots, rings, shapes) now use rgba(0,0,0) at various opacities.

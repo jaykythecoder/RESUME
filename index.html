@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheldon Jay Mosenabre | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="navbar__logo">Sheldon</a>
+        <button class="navbar__hamburger" aria-label="Toggle navigation" aria-expanded="false">
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+        </button>
+        <ul class="navbar__links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="assets/resume.pdf" download class="navbar__resume-btn">Download Resume</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <!-- Decorative SVG geometric elements -->
+        <svg class="hero__decoration" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <!-- Large hexagon top-right (outlined) -->
+            <polygon class="hero__shape hero__shape--hex" points="100,5 140,28 140,74 100,97 60,74 60,28" />
+            <!-- Solid small hexagon nearby -->
+            <polygon class="hero__shape hero__shape--solid-blue" points="160,50 178,60 178,80 160,90 142,80 142,60" />
+
+            <!-- Triangle bottom-left (outlined) -->
+            <polygon class="hero__shape hero__shape--tri" points="140,480 185,555 95,555" />
+            <!-- Solid small triangle -->
+            <polygon class="hero__shape hero__shape--solid-orange" points="80,440 100,475 60,475" />
+
+            <!-- Dashed circle right side -->
+            <circle class="hero__shape hero__shape--circle-dash" cx="89%" cy="52%" r="55" />
+            <!-- Solid circle near it -->
+            <circle class="hero__shape hero__shape--solid-purple" cx="84%" cy="48%" r="14" />
+
+            <!-- Diamond middle-left (outlined) -->
+            <polygon class="hero__shape hero__shape--diamond" points="70,270 100,315 70,360 40,315" />
+            <!-- Solid small diamond -->
+            <polygon class="hero__shape hero__shape--solid-blue" points="110,330 122,348 110,366 98,348" />
+
+            <!-- Cross/plus sign top-left area -->
+            <line class="hero__shape hero__shape--cross" x1="14%" y1="20%" x2="14%" y2="30%" />
+            <line class="hero__shape hero__shape--cross" x1="10%" y1="25%" x2="18%" y2="25%" />
+
+            <!-- Solid dots scattered -->
+            <circle class="hero__shape hero__shape--solid-blue" cx="20%" cy="35%" r="8" />
+            <circle class="hero__shape hero__shape--solid-orange" cx="78%" cy="30%" r="6" />
+            <circle class="hero__shape hero__shape--solid-purple" cx="10%" cy="72%" r="10" />
+            <circle class="hero__shape hero__shape--solid-blue" cx="92%" cy="40%" r="5" />
+
+            <!-- Squares (outlined) -->
+            <rect class="hero__shape hero__shape--square" x="79%" y="70%" width="26" height="26" rx="4" />
+            <rect class="hero__shape hero__shape--square hero__shape--square-sm" x="5%" y="58%" width="20" height="20" rx="3" />
+            <!-- Solid squares -->
+            <rect class="hero__shape hero__shape--solid-orange" x="83%" y="64%" width="12" height="12" rx="2" />
+            <rect class="hero__shape hero__shape--solid-purple" x="3%" y="42%" width="14" height="14" rx="3" />
+
+            <!-- Wavy path -->
+            <path class="hero__shape hero__shape--wave" d="M 55,100 Q 75,75 95,100 Q 115,125 135,100" />
+
+            <!-- Dotted arc bottom-right -->
+            <circle class="hero__shape hero__shape--arc" cx="91%" cy="80%" r="38" />
+            <!-- Solid dot near arc -->
+            <circle class="hero__shape hero__shape--solid-orange" cx="95%" cy="75%" r="8" />
+
+            <!-- Second dashed circle top-center-right -->
+            <circle class="hero__shape hero__shape--circle-dash" cx="72%" cy="16%" r="45" />
+            <!-- Solid dot inside -->
+            <circle class="hero__shape hero__shape--solid-blue" cx="72%" cy="16%" r="10" />
+
+            <!-- Small triangle top-left (outlined) -->
+            <polygon class="hero__shape hero__shape--tri" points="55,110 80,155 30,155" />
+            <!-- Solid tiny triangle -->
+            <polygon class="hero__shape hero__shape--solid-purple" points="38,165 50,185 26,185" />
+
+            <!-- Extra cross bottom-right -->
+            <line class="hero__shape hero__shape--cross" x1="85%" y1="88%" x2="85%" y2="94%" />
+            <line class="hero__shape hero__shape--cross" x1="82.5%" y1="91%" x2="87.5%" y2="91%" />
+
+            <!-- Extra diamond right (outlined) -->
+            <polygon class="hero__shape hero__shape--diamond" points="95,200 108,225 95,250 82,225" />
+            <!-- Solid small circle nearby -->
+            <circle class="hero__shape hero__shape--solid-orange" cx="88" cy="210" r="7" />
+
+            <!-- Additional solid shapes for density -->
+            <rect class="hero__shape hero__shape--solid-blue" x="25%" y="80%" width="16" height="16" rx="4" transform="rotate(45, 100, 100)" />
+            <circle class="hero__shape hero__shape--solid-purple" cx="60%" cy="88%" r="9" />
+            <polygon class="hero__shape hero__shape--solid-orange" points="45,15 55,30 35,30" />
+        </svg>
+
+        <div class="hero__content">
+            <span class="hero__label">HELLO, I'M</span>
+            <h1 class="hero__name">Sheldon!</h1>
+            <p class="hero__typewriter">
+                <span class="hero__typewriter-text"></span>
+                <span class="hero__cursor">|</span>
+            </p>
+            <p class="hero__tagline">Di mahalaga ang magwagi, ang mahalaga ika'y nakibahagi</p>
+            <div class="hero__buttons">
+                <a href="#projects" class="btn btn--primary">View Projects</a>
+                <a href="#contact" class="btn btn--outline">Contact Me</a>
+            </div>
+            <div class="hero__socials">
+                <a href="https://www.linkedin.com/in/sheldon-jay-mosenabre-867582426/" target="_blank" rel="noopener noreferrer" class="hero__social-icon" aria-label="LinkedIn">
+                    in
+                </a>
+            </div>
+        </div>
+        <div class="hero__photo-wrapper">
+            <img src="assets/hero-photo.jpg" alt="Sheldon Jay Mosenabre" class="hero__photo">
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about__container">
+            <div class="about__image-wrapper">
+                <img src="assets/about-photo.jpg" alt="About Sheldon" class="about__image">
+            </div>
+            <div class="about__content">
+                <h2 class="about__heading">About Me</h2>
+                <p class="about__text">I am an eager learner who is always open to exploring new things and gaining new experience. I enjoy collaborating with others, sharing ideas, and learning from the people around me. I want to continuously improve my skills, discover my strengths, and gain experiences that will help me grow. I hope to use what I learn to contribute to meaningful projects while preparing myself for future opportunities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2 class="projects__heading">Projects</h2>
+        <div class="projects__underline"></div>
+        <p class="projects__subtitle">Ideas I've brought to life</p>
+        <div class="projects__grid">
+            <article class="card">
+                <img src="assets/project-1.jpg" alt="Project Hail Mary" class="card__image">
+                <div class="card__body">
+                    <h3 class="card__title">Project Hail Mary</h3>
+                    <p class="card__description">A compelling project exploring innovative solutions.</p>
+                    <a href="#" class="btn btn--primary card__btn">View Project</a>
+                </div>
+            </article>
+            <article class="card">
+                <img src="assets/project-2.jpg" alt="Interstellar" class="card__image">
+                <div class="card__body">
+                    <h3 class="card__title">Interstellar</h3>
+                    <p class="card__description">Pushing boundaries with creative problem-solving.</p>
+                    <a href="#" class="btn btn--primary card__btn">View Project</a>
+                </div>
+            </article>
+            <article class="card">
+                <img src="assets/project-3.jpg" alt="BND" class="card__image">
+                <div class="card__body">
+                    <h3 class="card__title">BND</h3>
+                    <p class="card__description">Bringing ideas to life through collaboration.</p>
+                    <a href="#" class="btn btn--primary card__btn">View Project</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="contact__heading">Contact Me</h2>
+        <div class="contact__underline"></div>
+        <p class="contact__subtitle">Let's work together</p>
+        <div class="contact__container">
+            <div class="contact__info">
+                <h3>Get in Touch</h3>
+                <p>Feel free to reach out — I'd love to hear from you.</p>
+                <ul class="contact__details">
+                    <li><span class="contact__icon">📧</span> sheldonjaym@gmail.com</li>
+                    <li><span class="contact__icon">📱</span> 09673695284</li>
+                    <li><span class="contact__icon">📍</span> New York City</li>
+                </ul>
+                <div class="contact__socials">
+                    <a href="https://www.linkedin.com/in/sheldon-jay-mosenabre-867582426/" target="_blank" rel="noopener noreferrer" class="hero__social-icon" aria-label="LinkedIn">in</a>
+                </div>
+            </div>
+            <form class="contact__form" id="contact-form" novalidate>
+                <input type="text" name="name" placeholder="Sheldon Jay Mosenabre" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn btn--primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Sheldon Jay Mosenabre. All Rights Reserved.</p>
+    </footer>
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
