@@ -1,0 +1,1378 @@
+CHANGELOG
+=========
+
+[2026-08-08] Created changelog.txt to track all future changes with timestamps and summaries.
+
+[2026-08-08] Hero section restyled: changed image shape from circle (border-radius: 50%) to rounded square (border-radius: 20px), centered the entire hero layout (image, name, tagline, buttons) vertically in a stacked column layout. Image now appears above the text content. Responsive styles updated accordingly.
+
+[2026-08-08] Added pure CSS/SVG hero background design: multi-layer radial gradients for soft color blobs, subtle dot grid pattern, and inline SVG geometric shapes (hexagon, triangle, diamond, dashed circles, squares, cross, wavy path) with gentle floating/rotation animations. Modern, minimal, tech-inspired aesthetic with no image files needed.
+
+[2026-08-08] Increased vibrancy of hero background: boosted gradient opacity (~2-3x), enlarged radial blobs and rings, increased SVG shape stroke-width and opacity (from ~0.1-0.15 to ~0.25-0.35), added light fills to shapes, enlarged SVG elements, added two extra decorative shapes, and made the dot grid more visible. Background base tint changed from near-white to light blue/orange tones.
+
+[2026-08-08] Further increased hero background visibility: gradient blobs pushed to 0.25-0.30 opacity with larger radii (160-180px), rings at 0.16-0.20, dot grid at 0.22 opacity with 2.5px dots, SVG shapes at 0.4-0.55 stroke opacity with 2.5-3px stroke-width, shapes significantly enlarged, added extra cross and diamond elements for more density. Base gradient now clearly tinted (light blue to peach).
+
+[2026-08-08] Mixed solid-colored shapes into the hero background alongside the existing outlined/stroked shapes. Added solid circles, squares, triangles, hexagons, and diamonds in blue, orange, and purple at 0.4-0.45 fill opacity. Solid shapes are placed near their outlined counterparts to create visual depth and contrast. Total of ~15 new solid elements added throughout the hero.
+
+[2026-08-08] Converted entire website to black and white only. Removed all blue, orange, and purple colors. Replaced gradient with dark gray linear gradient, all SVG shapes now use black with varying opacity, navbar logo is plain black text (no gradient clip), buttons use dark gradient, section underlines are solid black, social icons are black, form focus is black, back-to-top button is solid dark. All decorative elements (blobs, dots, rings, shapes) now use rgba(0,0,0) at various opacities.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheldon Jay Mosenabre | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="navbar__logo">Sheldon</a>
+        <button class="navbar__hamburger" aria-label="Toggle navigation" aria-expanded="false">
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+            <span class="navbar__hamburger-line"></span>
+        </button>
+        <ul class="navbar__links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="assets/resume.pdf" download class="navbar__resume-btn">Download Resume</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <!-- Decorative SVG geometric elements -->
+        <svg class="hero__decoration" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <!-- Large hexagon top-right (outlined) -->
+            <polygon class="hero__shape hero__shape--hex" points="100,5 140,28 140,74 100,97 60,74 60,28" />
+            <!-- Solid small hexagon nearby -->
+            <polygon class="hero__shape hero__shape--solid-blue" points="160,50 178,60 178,80 160,90 142,80 142,60" />
+
+            <!-- Triangle bottom-left (outlined) -->
+            <polygon class="hero__shape hero__shape--tri" points="140,480 185,555 95,555" />
+            <!-- Solid small triangle -->
+            <polygon class="hero__shape hero__shape--solid-orange" points="80,440 100,475 60,475" />
+
+            <!-- Dashed circle right side -->
+            <circle class="hero__shape hero__shape--circle-dash" cx="89%" cy="52%" r="55" />
+            <!-- Solid circle near it -->
+            <circle class="hero__shape hero__shape--solid-purple" cx="84%" cy="48%" r="14" />
+
+            <!-- Diamond middle-left (outlined) -->
+            <polygon class="hero__shape hero__shape--diamond" points="70,270 100,315 70,360 40,315" />
+            <!-- Solid small diamond -->
+            <polygon class="hero__shape hero__shape--solid-blue" points="110,330 122,348 110,366 98,348" />
+
+            <!-- Cross/plus sign top-left area -->
+            <line class="hero__shape hero__shape--cross" x1="14%" y1="20%" x2="14%" y2="30%" />
+            <line class="hero__shape hero__shape--cross" x1="10%" y1="25%" x2="18%" y2="25%" />
+
+            <!-- Solid dots scattered -->
+            <circle class="hero__shape hero__shape--solid-blue" cx="20%" cy="35%" r="8" />
+            <circle class="hero__shape hero__shape--solid-orange" cx="78%" cy="30%" r="6" />
+            <circle class="hero__shape hero__shape--solid-purple" cx="10%" cy="72%" r="10" />
+            <circle class="hero__shape hero__shape--solid-blue" cx="92%" cy="40%" r="5" />
+
+            <!-- Squares (outlined) -->
+            <rect class="hero__shape hero__shape--square" x="79%" y="70%" width="26" height="26" rx="4" />
+            <rect class="hero__shape hero__shape--square hero__shape--square-sm" x="5%" y="58%" width="20" height="20" rx="3" />
+            <!-- Solid squares -->
+            <rect class="hero__shape hero__shape--solid-orange" x="83%" y="64%" width="12" height="12" rx="2" />
+            <rect class="hero__shape hero__shape--solid-purple" x="3%" y="42%" width="14" height="14" rx="3" />
+
+            <!-- Wavy path -->
+            <path class="hero__shape hero__shape--wave" d="M 55,100 Q 75,75 95,100 Q 115,125 135,100" />
+
+            <!-- Dotted arc bottom-right -->
+            <circle class="hero__shape hero__shape--arc" cx="91%" cy="80%" r="38" />
+            <!-- Solid dot near arc -->
+            <circle class="hero__shape hero__shape--solid-orange" cx="95%" cy="75%" r="8" />
+
+            <!-- Second dashed circle top-center-right -->
+            <circle class="hero__shape hero__shape--circle-dash" cx="72%" cy="16%" r="45" />
+            <!-- Solid dot inside -->
+            <circle class="hero__shape hero__shape--solid-blue" cx="72%" cy="16%" r="10" />
+
+            <!-- Small triangle top-left (outlined) -->
+            <polygon class="hero__shape hero__shape--tri" points="55,110 80,155 30,155" />
+            <!-- Solid tiny triangle -->
+            <polygon class="hero__shape hero__shape--solid-purple" points="38,165 50,185 26,185" />
+
+            <!-- Extra cross bottom-right -->
+            <line class="hero__shape hero__shape--cross" x1="85%" y1="88%" x2="85%" y2="94%" />
+            <line class="hero__shape hero__shape--cross" x1="82.5%" y1="91%" x2="87.5%" y2="91%" />
+
+            <!-- Extra diamond right (outlined) -->
+            <polygon class="hero__shape hero__shape--diamond" points="95,200 108,225 95,250 82,225" />
+            <!-- Solid small circle nearby -->
+            <circle class="hero__shape hero__shape--solid-orange" cx="88" cy="210" r="7" />
+
+            <!-- Additional solid shapes for density -->
+            <rect class="hero__shape hero__shape--solid-blue" x="25%" y="80%" width="16" height="16" rx="4" transform="rotate(45, 100, 100)" />
+            <circle class="hero__shape hero__shape--solid-purple" cx="60%" cy="88%" r="9" />
+            <polygon class="hero__shape hero__shape--solid-orange" points="45,15 55,30 35,30" />
+        </svg>
+
+        <div class="hero__content">
+            <span class="hero__label">HELLO, I'M</span>
+            <h1 class="hero__name">Sheldon!</h1>
+            <p class="hero__typewriter">
+                <span class="hero__typewriter-text"></span>
+                <span class="hero__cursor">|</span>
+            </p>
+            <p class="hero__tagline">Di mahalaga ang magwagi, ang mahalaga ika'y nakibahagi</p>
+            <div class="hero__buttons">
+                <a href="#projects" class="btn btn--primary">View Projects</a>
+                <a href="#contact" class="btn btn--outline">Contact Me</a>
+            </div>
+            <div class="hero__socials">
+                <a href="https://www.linkedin.com/in/sheldon-jay-mosenabre-867582426/" target="_blank" rel="noopener noreferrer" class="hero__social-icon" aria-label="LinkedIn">
+                    in
+                </a>
+            </div>
+        </div>
+        <div class="hero__photo-wrapper">
+            <img src="assets/hero-photo.jpg" alt="Sheldon Jay Mosenabre" class="hero__photo">
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about__container">
+            <div class="about__image-wrapper">
+                <img src="assets/about-photo.jpg" alt="About Sheldon" class="about__image">
+            </div>
+            <div class="about__content">
+                <h2 class="about__heading">About Me</h2>
+                <p class="about__text">I am an eager learner who is always open to exploring new things and gaining new experience. I enjoy collaborating with others, sharing ideas, and learning from the people around me. I want to continuously improve my skills, discover my strengths, and gain experiences that will help me grow. I hope to use what I learn to contribute to meaningful projects while preparing myself for future opportunities.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2 class="projects__heading">Projects</h2>
+        <div class="projects__underline"></div>
+        <p class="projects__subtitle">Ideas I've brought to life</p>
+        <div class="projects__grid">
+            <article class="card">
+                <img src="assets/project-1.jpg" alt="Project Hail Mary" class="card__image">
+                <div class="card__body">
+                    <h3 class="card__title">Project Hail Mary</h3>
+                    <p class="card__description">A compelling project exploring innovative solutions.</p>
+                    <a href="#" class="btn btn--primary card__btn">View Project</a>
+                </div>
+            </article>
+            <article class="card">
+                <img src="assets/project-2.jpg" alt="Interstellar" class="card__image">
+                <div class="card__body">
+                    <h3 class="card__title">Interstellar</h3>
+                    <p class="card__description">Pushing boundaries with creative problem-solving.</p>
+                    <a href="#" class="btn btn--primary card__btn">View Project</a>
+                </div>
+            </article>
+            <article class="card">
+                <img src="assets/project-3.jpg" alt="BND" class="card__image">
+                <div class="card__body">
+                    <h3 class="card__title">BND</h3>
+                    <p class="card__description">Bringing ideas to life through collaboration.</p>
+                    <a href="#" class="btn btn--primary card__btn">View Project</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="contact__heading">Contact Me</h2>
+        <div class="contact__underline"></div>
+        <p class="contact__subtitle">Let's work together</p>
+        <div class="contact__container">
+            <div class="contact__info">
+                <h3>Get in Touch</h3>
+                <p>Feel free to reach out — I'd love to hear from you.</p>
+                <ul class="contact__details">
+                    <li><span class="contact__icon">📧</span> sheldonjaym@gmail.com</li>
+                    <li><span class="contact__icon">📱</span> 09673695284</li>
+                    <li><span class="contact__icon">📍</span> New York City</li>
+                </ul>
+                <div class="contact__socials">
+                    <a href="https://www.linkedin.com/in/sheldon-jay-mosenabre-867582426/" target="_blank" rel="noopener noreferrer" class="hero__social-icon" aria-label="LinkedIn">in</a>
+                </div>
+            </div>
+            <form class="contact__form" id="contact-form" novalidate>
+                <input type="text" name="name" placeholder="Sheldon Jay Mosenabre" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn btn--primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Sheldon Jay Mosenabre. All Rights Reserved.</p>
+    </footer>
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+document.addEventListener('DOMContentLoaded', function () {
+
+  // ===== 9.1: Typewriter Animation =====
+  const typewriterEl = document.querySelector('.hero__typewriter-text');
+  if (typewriterEl) {
+    const phrases = ['Community Builder.'];
+    let currentPhrase = 0;
+    let currentChar = 0;
+    let isDeleting = false;
+    const typingSpeed = 100;
+    const deletingSpeed = 50;
+    const pauseAfterType = 1500;
+    const pauseAfterDelete = 500;
+
+    function typewrite() {
+      const phrase = phrases[currentPhrase];
+
+      if (!isDeleting) {
+        // Typing
+        currentChar++;
+        typewriterEl.textContent = phrase.substring(0, currentChar);
+
+        if (currentChar === phrase.length) {
+          // Finished typing, pause then start deleting
+          isDeleting = true;
+          setTimeout(typewrite, pauseAfterType);
+        } else {
+          setTimeout(typewrite, typingSpeed);
+        }
+      } else {
+        // Deleting
+        currentChar--;
+        typewriterEl.textContent = phrase.substring(0, currentChar);
+
+        if (currentChar === 0) {
+          // Finished deleting, pause then start typing next phrase
+          isDeleting = false;
+          currentPhrase = (currentPhrase + 1) % phrases.length;
+          setTimeout(typewrite, pauseAfterDelete);
+        } else {
+          setTimeout(typewrite, deletingSpeed);
+        }
+      }
+    }
+
+    typewrite();
+  }
+
+  // ===== 9.2: Hamburger Menu Toggle =====
+  const hamburger = document.querySelector('.navbar__hamburger');
+  const navbar = document.querySelector('.navbar');
+  const navLinks = document.querySelectorAll('.navbar__links a');
+
+  if (hamburger && navbar) {
+    hamburger.addEventListener('click', function () {
+      navbar.classList.toggle('navbar--open');
+      const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', String(!expanded));
+    });
+
+    // Close menu when a nav link is clicked (mobile UX)
+    navLinks.forEach(function (link) {
+      link.addEventListener('click', function () {
+        navbar.classList.remove('navbar--open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // ===== 9.3: Smooth Scroll for Navigation Links =====
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  // ===== 9.4: Back-to-Top Button Visibility and Scroll =====
+  const backToTop = document.getElementById('back-to-top');
+
+  if (backToTop) {
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 300) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    }, { passive: true });
+
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ===== 9.5: Contact Form Email Validation =====
+  const contactForm = document.getElementById('contact-form');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const emailInput = contactForm.querySelector('input[name="email"]');
+      if (!emailInput) return;
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const emailValue = emailInput.value.trim();
+
+      // Remove existing error message if any
+      const existingError = contactForm.querySelector('.email-error');
+      if (existingError) {
+        existingError.remove();
+      }
+
+      if (!emailRegex.test(emailValue)) {
+        // Create and show inline error message below email input
+        const errorSpan = document.createElement('span');
+        errorSpan.className = 'email-error';
+        errorSpan.textContent = 'Please enter a valid email address.';
+        errorSpan.style.color = '#e53e3e';
+        errorSpan.style.fontSize = '13px';
+        errorSpan.style.display = 'block';
+        errorSpan.style.marginTop = '4px';
+        emailInput.parentNode.insertBefore(errorSpan, emailInput.nextSibling);
+      }
+    });
+  }
+
+  // ===== 9.6: Placeholder Image Error Handling =====
+  function handleImageError(img) {
+    img.style.display = 'none';
+    const placeholder = document.createElement('div');
+    placeholder.className = 'placeholder-image';
+    placeholder.style.width = img.width ? img.width + 'px' : '100%';
+    placeholder.style.height = img.height ? img.height + 'px' : '100%';
+    placeholder.style.backgroundColor = '#D3D3D3';
+    placeholder.style.borderRadius = '8px';
+    img.parentNode.insertBefore(placeholder, img);
+  }
+
+  document.querySelectorAll('img').forEach(function (img) {
+    img.addEventListener('error', function () {
+      handleImageError(img);
+    });
+
+    // Handle images that already failed before the listener was attached
+    if (img.complete && img.naturalWidth === 0 && img.src) {
+      handleImageError(img);
+    }
+  });
+
+});
+
+/* ======================
+   CSS Custom Properties
+   ====================== */
+:root {
+  --gradient: linear-gradient(135deg, #1a1a1a, #333333);
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 48px;
+  --spacing-xl: 60px;
+  --color-white: #ffffff;
+  --color-dark: #1a1a1a;
+  --color-gray-bg: #f5f5f5;
+  --color-placeholder: #d3d3d3;
+  --color-blue: #1a1a1a;
+  --color-orange: #1a1a1a;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.15);
+  --transition-base: 250ms ease;
+}
+
+/* ======================
+   CSS Reset
+   ====================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  background: none;
+}
+
+/* ======================
+   Base Typography
+   ====================== */
+body {
+  font-family: var(--font-body);
+  font-size: 16px; /* min 14px per requirements */
+  line-height: 1.6;
+  color: var(--color-dark);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ======================
+   Reusable Button Styles
+   ====================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.btn--primary {
+  background: var(--gradient);
+  color: var(--color-white);
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-dark);
+  border: 2px solid var(--color-dark);
+  box-shadow: none;
+}
+
+.btn--outline:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ======================
+   Navbar
+   ====================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-height: 80px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.navbar__logo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color-dark);
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.navbar__links a {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-dark);
+  transition: color var(--transition-base);
+}
+
+.navbar__links a:hover {
+  color: #555;
+}
+
+.navbar__resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: 50px;
+  background: var(--gradient);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.navbar__resume-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Hamburger - hidden on desktop */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+}
+
+.navbar__hamburger-line {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: var(--color-dark);
+  border-radius: 2px;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+/* Mobile responsive - hamburger visible below 768px */
+@media (max-width: 767px) {
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  .navbar__links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: var(--spacing-sm) 0;
+    background: var(--color-white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  .navbar__links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .navbar__links a {
+    display: block;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .navbar--open .navbar__links {
+    display: flex;
+  }
+
+  .navbar__resume-btn {
+    display: none;
+  }
+}
+
+/* ======================
+   Hero Section
+   ====================== */
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--spacing-md);
+  min-height: 100vh;
+  padding: calc(80px + var(--spacing-xl)) var(--spacing-xl) var(--spacing-xl);
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 80%, rgba(0, 0, 0, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 55% at 88% 15%, rgba(0, 0, 0, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 35% at 75% 75%, rgba(0, 0, 0, 0.04) 0%, transparent 50%),
+    linear-gradient(160deg, #f7f7f7 0%, #ffffff 40%, #f3f3f3 100%);
+  overflow: hidden;
+}
+
+/* Subtle dot grid pattern */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle 2.5px, rgba(0, 0, 0, 0.12) 50%, transparent 50%);
+  background-size: 28px 28px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Decorative geometric shapes layer */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    /* Top-right large blob */
+    radial-gradient(circle 160px at 87% 12%, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.02) 50%, transparent 51%),
+    /* Bottom-left large blob */
+    radial-gradient(circle 180px at 8% 88%, rgba(0, 0, 0, 0.07) 0%, rgba(0, 0, 0, 0.02) 50%, transparent 51%),
+    /* Middle-right accent */
+    radial-gradient(circle 90px at 93% 55%, rgba(0, 0, 0, 0.06) 0%, transparent 51%),
+    /* Top-left accent */
+    radial-gradient(circle 100px at 6% 18%, rgba(0, 0, 0, 0.05) 0%, transparent 51%),
+    /* Center-right ring */
+    radial-gradient(circle 70px at 78% 42%, transparent 50%, rgba(0, 0, 0, 0.08) 51%, rgba(0, 0, 0, 0.08) 60%, transparent 61%),
+    /* Bottom-right ring */
+    radial-gradient(circle 55px at 88% 78%, transparent 45%, rgba(0, 0, 0, 0.07) 46%, rgba(0, 0, 0, 0.07) 56%, transparent 57%),
+    /* Left-center ring */
+    radial-gradient(circle 65px at 4% 50%, transparent 45%, rgba(0, 0, 0, 0.06) 46%, rgba(0, 0, 0, 0.06) 56%, transparent 57%),
+    /* Bottom-center accent */
+    radial-gradient(circle 80px at 50% 90%, rgba(0, 0, 0, 0.04) 0%, transparent 51%);
+}
+
+/* SVG decoration layer */
+.hero__decoration {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.hero__shape {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.hero__shape--hex {
+  stroke: rgba(0, 0, 0, 0.4);
+  fill: rgba(0, 0, 0, 0.05);
+  transform-origin: 85px 45px;
+  animation: float-rotate 20s ease-in-out infinite;
+}
+
+.hero__shape--tri {
+  stroke: rgba(0, 0, 0, 0.35);
+  fill: rgba(0, 0, 0, 0.04);
+  animation: float-up 15s ease-in-out infinite;
+}
+
+.hero__shape--circle-dash {
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-dasharray: 10 7;
+  animation: spin-slow 30s linear infinite;
+  transform-origin: center;
+}
+
+.hero__shape--diamond {
+  stroke: rgba(0, 0, 0, 0.4);
+  fill: rgba(0, 0, 0, 0.06);
+  animation: float-up 12s ease-in-out infinite reverse;
+}
+
+.hero__shape--cross {
+  stroke: rgba(0, 0, 0, 0.45);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.hero__shape--square {
+  stroke: rgba(0, 0, 0, 0.4);
+  fill: rgba(0, 0, 0, 0.05);
+  animation: float-up 18s ease-in-out infinite;
+}
+
+.hero__shape--square-sm {
+  stroke: rgba(0, 0, 0, 0.35);
+  fill: rgba(0, 0, 0, 0.04);
+  animation-delay: -5s;
+}
+
+.hero__shape--wave {
+  stroke: rgba(0, 0, 0, 0.3);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.hero__shape--arc {
+  stroke: rgba(0, 0, 0, 0.3);
+  stroke-dasharray: 5 8;
+  fill: none;
+  animation: spin-slow 25s linear infinite reverse;
+  transform-origin: center;
+}
+
+/* Solid filled shapes */
+.hero__shape--solid-blue {
+  fill: rgba(0, 0, 0, 0.5);
+  stroke: none;
+  stroke-width: 0;
+  animation: float-up 14s ease-in-out infinite;
+}
+
+.hero__shape--solid-orange {
+  fill: rgba(0, 0, 0, 0.4);
+  stroke: none;
+  stroke-width: 0;
+  animation: float-up 16s ease-in-out infinite reverse;
+}
+
+.hero__shape--solid-purple {
+  fill: rgba(0, 0, 0, 0.45);
+  stroke: none;
+  stroke-width: 0;
+  animation: float-up 18s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+@keyframes float-rotate {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(15deg); }
+}
+
+@keyframes float-up {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.hero__label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #555;
+}
+
+.hero__name {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+.hero__typewriter {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-dark);
+  min-height: 1.5em;
+}
+
+.hero__cursor {
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+.hero__tagline {
+  font-size: 16px;
+  color: #555;
+  font-style: italic;
+}
+
+.hero__buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-xs);
+}
+
+.hero__socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.hero__social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-dark);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.hero__social-icon:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.hero__photo-wrapper {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  order: -1;
+}
+
+.hero__photo {
+  width: 280px;
+  height: 280px;
+  min-width: 250px;
+  min-height: 250px;
+  border-radius: 20px;
+  border: 5px solid var(--color-white);
+  box-shadow: 0 0 0 8px rgba(0, 0, 0, 0.08), 0 8px 30px rgba(0, 0, 0, 0.1);
+  object-fit: cover;
+}
+
+/* ======================
+   About Section
+   ====================== */
+.about {
+  background: var(--color-white);
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.about__container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.about__image-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+.about__image {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.about__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.about__heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-dark);
+}
+
+.about__text {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #444;
+}
+
+/* ======================
+   Projects Section
+   ====================== */
+.projects {
+  background: var(--color-gray-bg);
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.projects__heading {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--color-dark);
+}
+
+.projects__underline {
+  width: 60px;
+  height: 4px;
+  margin: var(--spacing-xs) auto 0;
+  border-radius: 4px;
+  background: var(--color-dark);
+}
+
+.projects__subtitle {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: #555;
+  margin-top: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--color-white);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card__image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card__body {
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-xs);
+}
+
+.card__description {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: var(--spacing-sm);
+  flex: 1;
+}
+
+.card__btn {
+  align-self: flex-start;
+}
+
+/* ======================
+   Contact Section
+   ====================== */
+.contact {
+  background: var(--color-white);
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.contact__heading {
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--color-dark);
+}
+
+.contact__underline {
+  width: 60px;
+  height: 4px;
+  margin: var(--spacing-xs) auto 0;
+  border-radius: 4px;
+  background: var(--color-dark);
+}
+
+.contact__subtitle {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: #555;
+  margin-top: var(--spacing-xs);
+  margin-bottom: var(--spacing-md);
+}
+
+.contact__container {
+  display: flex;
+  gap: var(--spacing-md);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contact__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact__info h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-dark);
+  margin-bottom: var(--spacing-xs);
+}
+
+.contact__info p {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: var(--spacing-sm);
+}
+
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.contact__details li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-dark);
+}
+
+.contact__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--color-dark);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.contact__socials {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.contact__socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-dark);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.contact__socials a:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.contact__form {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.contact__form input,
+.contact__form textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-dark);
+  background: var(--color-white);
+  outline: none;
+  transition: border-color var(--transition-base);
+}
+
+.contact__form input:focus,
+.contact__form textarea:focus {
+  border-color: var(--color-dark);
+}
+
+.contact__form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.contact__form .btn--primary {
+  align-self: flex-start;
+}
+
+
+/* ======================
+   Footer
+   ====================== */
+.footer {
+  background: var(--color-dark);
+  padding: var(--spacing-md) var(--spacing-xl);
+  text-align: center;
+}
+
+.footer p {
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+/* ======================
+   Back-to-Top Button
+   ====================== */
+.back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-dark);
+  color: var(--color-white);
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease, visibility 300ms ease, transform var(--transition-base);
+  z-index: 999;
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+
+/* ======================
+   Mobile Responsive Styles (below 768px)
+   ====================== */
+@media (max-width: 767px) {
+  /* Reduce section padding for mobile */
+  .hero {
+    padding: calc(80px + var(--spacing-md)) var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-sm);
+  }
+
+  .hero__photo {
+    width: 200px;
+    height: 200px;
+    min-width: 200px;
+    min-height: 200px;
+  }
+
+  /* About Section - single column, image above text */
+  .about {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .about__container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about__image-wrapper {
+    order: -1;
+  }
+
+  /* Projects Section - single column cards */
+  .projects {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  /* Contact Section - single column, info above form */
+  .contact {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .contact__container {
+    flex-direction: column;
+  }
+
+  .contact__form .btn--primary {
+    align-self: center;
+    width: 100%;
+  }
+
+  /* Footer reduced padding */
+  .footer {
+    padding: var(--spacing-sm) var(--spacing-sm);
+  }
+
+  /* Ensure minimum body text of 14px */
+  body {
+    font-size: 14px;
+  }
+
+  /* Ensure tap targets remain 44x44px */
+  .btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ======================
+   Tablet Responsive Styles (768px – 1024px)
+   ====================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* Adjust hero spacing */
+  .hero {
+    padding: calc(80px + var(--spacing-lg)) var(--spacing-md) var(--spacing-lg);
+    gap: var(--spacing-sm);
+  }
+
+  .hero__photo {
+    width: 240px;
+    height: 240px;
+  }
+
+  /* About section - narrower padding */
+  .about {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  /* Projects grid - 2 columns instead of 3 */
+  .projects {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+  }
+
+  /* Contact section - reduce outer padding */
+  .contact {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  /* Footer - slightly reduced padding */
+  .footer {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}
